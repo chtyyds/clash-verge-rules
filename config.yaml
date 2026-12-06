@@ -96,6 +96,38 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+- name: HuggingFace
+  type: select
+  proxies:
+  - 故障切换
+  - 手动节点
+  - 香港节点
+  - 香港1.5倍率
+  - 香港直连
+  - 日本节点
+  - 日本1.5倍率
+  - 日本直连
+  - 美国节点
+  - 美国1.5倍率
+  - 美国直连
+  - 新加坡节点
+  - 新加坡1.5倍率
+  - 新加坡直连
+  - 台湾节点
+  - 台湾1.5倍率
+  - 台湾直连
+  - 韩国节点
+  - 韩国1.5倍率
+  - 韩国直连
+  - 阿根廷节点
+  - 阿根廷1.5倍率
+  - 阿根廷直连
+  - 土耳其节点
+  - 土耳其1.5倍率
+  - 土耳其直连
+  - 马来西亚节点
+  - 马来西亚1.5倍率
+  - 马来西亚直连
 - name: YouTube
   type: select
   proxies:
@@ -793,6 +825,7 @@ rule-providers:
     proxy: 节点选择
 
 rules:
+  - DOMAIN-SUFFIX,hf-mirror.com,DIRECT
   # 局域网与加密 DNS 引导；不影响家中 NAS / Home Assistant
   - DOMAIN,localhost,DIRECT
   - DOMAIN-SUFFIX,local,DIRECT
@@ -1138,9 +1171,9 @@ rules:
   - DOMAIN-SUFFIX,comfyci.org,AI服务
   - DOMAIN-SUFFIX,comfyregistry.org,AI服务
   - DOMAIN-SUFFIX,oystermercury.top,AI服务
-  - DOMAIN-SUFFIX,hf.co,AI服务
-  - DOMAIN-SUFFIX,hf.space,AI服务
-  - DOMAIN-SUFFIX,huggingface.co,AI服务
+  - DOMAIN-SUFFIX,hf.co,HuggingFace
+  - DOMAIN-SUFFIX,hf.space,HuggingFace
+  - DOMAIN-SUFFIX,huggingface.co,HuggingFace
   - DOMAIN-SUFFIX,manus.im,AI服务
   - DOMAIN-SUFFIX,manuscdn.com,AI服务
   - DOMAIN-SUFFIX,grok.com,AI服务
