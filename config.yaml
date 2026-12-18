@@ -22,6 +22,25 @@ mode: rule
 log-level: warning
 allow-lan: false
 ipv6: false
+tcp-concurrent: true
+geo-auto-update: true
+geo-update-interval: 24
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
+    - "dlg.io.mi.com"
 profile:
   store-selected: true
   store-fake-ip: true
@@ -64,20 +83,16 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
-- name: AI服务
+  - 欧洲/其他节点
+- name: ChatGPT
   type: select
   proxies:
-  - 故障切换
-  - 手动节点
-  - 香港节点
-  - 香港1.5倍率
-  - 香港直连
-  - 日本节点
-  - 日本1.5倍率
-  - 日本直连
   - 美国节点
   - 美国1.5倍率
   - 美国直连
+  - 日本节点
+  - 日本1.5倍率
+  - 日本直连
   - 新加坡节点
   - 新加坡1.5倍率
   - 新加坡直连
@@ -87,6 +102,9 @@ proxy-groups:
   - 韩国节点
   - 韩国1.5倍率
   - 韩国直连
+  - 香港节点
+  - 香港1.5倍率
+  - 香港直连
   - 阿根廷节点
   - 阿根廷1.5倍率
   - 阿根廷直连
@@ -96,6 +114,108 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
+  - 手动节点
+  - 故障切换
+- name: Google AI
+  type: select
+  proxies:
+  - 美国节点
+  - 美国1.5倍率
+  - 美国直连
+  - 日本节点
+  - 日本1.5倍率
+  - 日本直连
+  - 新加坡节点
+  - 新加坡1.5倍率
+  - 新加坡直连
+  - 台湾节点
+  - 台湾1.5倍率
+  - 台湾直连
+  - 韩国节点
+  - 韩国1.5倍率
+  - 韩国直连
+  - 香港节点
+  - 香港1.5倍率
+  - 香港直连
+  - 阿根廷节点
+  - 阿根廷1.5倍率
+  - 阿根廷直连
+  - 土耳其节点
+  - 土耳其1.5倍率
+  - 土耳其直连
+  - 马来西亚节点
+  - 马来西亚1.5倍率
+  - 马来西亚直连
+  - 欧洲/其他节点
+  - 手动节点
+  - 故障切换
+- name: Grok
+  type: select
+  proxies:
+  - 美国节点
+  - 美国1.5倍率
+  - 美国直连
+  - 日本节点
+  - 日本1.5倍率
+  - 日本直连
+  - 新加坡节点
+  - 新加坡1.5倍率
+  - 新加坡直连
+  - 台湾节点
+  - 台湾1.5倍率
+  - 台湾直连
+  - 韩国节点
+  - 韩国1.5倍率
+  - 韩国直连
+  - 香港节点
+  - 香港1.5倍率
+  - 香港直连
+  - 阿根廷节点
+  - 阿根廷1.5倍率
+  - 阿根廷直连
+  - 土耳其节点
+  - 土耳其1.5倍率
+  - 土耳其直连
+  - 马来西亚节点
+  - 马来西亚1.5倍率
+  - 马来西亚直连
+  - 欧洲/其他节点
+  - 手动节点
+  - 故障切换
+- name: 其他AI
+  type: select
+  proxies:
+  - 美国节点
+  - 美国1.5倍率
+  - 美国直连
+  - 日本节点
+  - 日本1.5倍率
+  - 日本直连
+  - 新加坡节点
+  - 新加坡1.5倍率
+  - 新加坡直连
+  - 台湾节点
+  - 台湾1.5倍率
+  - 台湾直连
+  - 韩国节点
+  - 韩国1.5倍率
+  - 韩国直连
+  - 香港节点
+  - 香港1.5倍率
+  - 香港直连
+  - 阿根廷节点
+  - 阿根廷1.5倍率
+  - 阿根廷直连
+  - 土耳其节点
+  - 土耳其1.5倍率
+  - 土耳其直连
+  - 马来西亚节点
+  - 马来西亚1.5倍率
+  - 马来西亚直连
+  - 欧洲/其他节点
+  - 手动节点
+  - 故障切换
 - name: HuggingFace
   type: select
   proxies:
@@ -128,6 +248,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: YouTube
   type: select
   proxies:
@@ -160,6 +281,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: Netflix
   type: select
   proxies:
@@ -192,6 +314,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: TikTok
   type: select
   proxies:
@@ -224,6 +347,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: 其他流媒体
   type: select
   proxies:
@@ -256,6 +380,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: Steam
   type: select
   proxies:
@@ -290,6 +415,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: Apple服务
   type: select
   proxies:
@@ -324,6 +450,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: 微软服务
   type: select
   proxies:
@@ -358,6 +485,7 @@ proxy-groups:
   - 马来西亚节点
   - 马来西亚1.5倍率
   - 马来西亚直连
+  - 欧洲/其他节点
 - name: 广告与追踪
   type: select
   proxies:
@@ -729,7 +857,7 @@ proxy-groups:
   lazy: true
   expected-status: 204
   tolerance: 100
-  filter: "(?i)(马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾)"
+  filter: "(?i)(马来西亚|馬來西亞|马来|馬來|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾)"
   exclude-filter: "(?i)(剩余|到期|过期|套餐|流量|更新|官网|公告|重置|Traffic|Expire|Reset|Bandwidth)|(?i)(?:[xX×*]\\s*1\\.5(?:$|[^0-9.])|(?:^|[^0-9.])1\\.5\\s*(?:[xX×*倍]|倍率)|(?:^|[|｜\\s(\\[（【])1\\.5(?:$|[|｜\\s)\\]）】]))|(?i)^\\s*(?:[🇦-🇿][🇦-🇿]\\s*)?MY\\s*[0-9]+\\s*$"
 - name: 马来西亚1.5倍率
   type: "url-test"
@@ -743,7 +871,7 @@ proxy-groups:
   lazy: true
   expected-status: 204
   tolerance: 100
-  filter: "(?i)((马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾).*(?:[xX×*]\\s*1\\.5(?:$|[^0-9.])|(?:^|[^0-9.])1\\.5\\s*(?:[xX×*倍]|倍率)|(?:^|[|｜\\s(\\[（【])1\\.5(?:$|[|｜\\s)\\]）】]))|(?:[xX×*]\\s*1\\.5(?:$|[^0-9.])|(?:^|[^0-9.])1\\.5\\s*(?:[xX×*倍]|倍率)|(?:^|[|｜\\s(\\[（【])1\\.5(?:$|[|｜\\s)\\]）】])).*(马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾))"
+  filter: "(?i)((马来西亚|馬來西亞|马来|馬來|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾).*(?:[xX×*]\\s*1\\.5(?:$|[^0-9.])|(?:^|[^0-9.])1\\.5\\s*(?:[xX×*倍]|倍率)|(?:^|[|｜\\s(\\[（【])1\\.5(?:$|[|｜\\s)\\]）】]))|(?:[xX×*]\\s*1\\.5(?:$|[^0-9.])|(?:^|[^0-9.])1\\.5\\s*(?:[xX×*倍]|倍率)|(?:^|[|｜\\s(\\[（【])1\\.5(?:$|[|｜\\s)\\]）】])).*(马来西亚|馬來西亞|马来|馬來|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾))"
   exclude-filter: "(?i)(剩余|到期|过期|套餐|流量|更新|官网|公告|重置|Traffic|Expire|Reset|Bandwidth)"
 - name: 马来西亚直连
   type: "url-test"
@@ -759,6 +887,19 @@ proxy-groups:
   tolerance: 100
   filter: "(?i)^\\s*(?:[🇦-🇿][🇦-🇿]\\s*)?MY\\s*[0-9]+\\s*$"
   exclude-filter: "(?i)(剩余|到期|过期|套餐|流量|更新|官网|公告|重置|Traffic|Expire|Reset|Bandwidth)"
+- name: 欧洲/其他节点
+  type: "url-test"
+  include-all: true
+  exclude-type: "Direct|Reject"
+  empty-fallback: "REJECT"
+  url: "https://www.gstatic.com/generate_204"
+  interval: 300
+  timeout: 8000
+  max-failed-times: 2
+  lazy: true
+  expected-status: 204
+  tolerance: 100
+  exclude-filter: "(?i)(剩余|到期|过期|套餐|流量|更新|官网|公告|重置|Traffic|Expire|Reset|Bandwidth)|(香港|港仔|Hong[ ._-]*Kong|\\bHK\\b|HK[-_ ]?[0-9]|🇭🇰)|(日本|东京|東京|大阪|Japan|Tokyo|Osaka|\\bJP\\b|JP[-_ ]?[0-9]|🇯🇵)|(美国|美國|洛杉矶|硅谷|西雅图|纽约|United[ ._-]*States|America|Los[ ._-]*Angeles|Seattle|\\bUSA?\\b|US[-_ ]?[0-9]|🇺🇸)|(新加坡|狮城|獅城|Singapore|\\bSG\\b|SG[-_ ]?[0-9]|🇸🇬)|(台湾|台灣|台北|Taiwan|Taipei|\\bTW\\b|TW[-_ ]?[0-9]|🇹🇼)|(韩国|韓國|首尔|首爾|Korea|Seoul|\\bKR\\b|KR[-_ ]?[0-9]|🇰🇷)|(阿根廷|Argentina|Buenos[ ._-]*Aires|\\bAR\\b|AR[-_ ]?[0-9]|🇦🇷)|(土耳其|Turkey|Türkiye|Turkiye|Istanbul|\\bTR\\b|TR[-_ ]?[0-9]|🇹🇷)|(马来西亚|馬來西亞|马来|馬來|吉隆坡|Malaysia|Kuala[ ._-]*Lumpur|\\bMY\\b|MY[-_ ]?[0-9]|🇲🇾)"
 dns:
   enable: true
   ipv6: false
@@ -776,11 +917,21 @@ dns:
   - +.pool.ntp.org
   - +.msftconnecttest.com
   - +.msftncsi.com
+  - +.stun.*.*
+  - +.stun.*.*.*
+  - localhost.ptlogin2.qq.com
+  - localhost.sec.qq.com
+  - +.srv.nintendo.net
+  - +.stun.playstation.net
+  - xbox.*.microsoft.com
+  - +.battlenet.com.cn
   respect-rules: true
   prefer-h3: false
   use-hosts: true
   default-nameserver:
   - https://223.5.5.5/dns-query
+  - 223.5.5.5
+  - 119.29.29.29
   proxy-server-nameserver:
   - https://dns.alidns.com/dns-query#DIRECT
   - https://doh.pub/dns-query#DIRECT
@@ -792,7 +943,7 @@ dns:
   - https://cloudflare-dns.com/dns-query#节点选择
   - https://dns.google/dns-query#节点选择
   nameserver-policy:
-    rule-set:cn-domain:
+    geosite:cn:
     - https://dns.alidns.com/dns-query#DIRECT
     - https://doh.pub/dns-query#DIRECT
     +.lan: system
@@ -825,7 +976,59 @@ rule-providers:
     proxy: 节点选择
 
 rules:
+  # 国内常用镜像站与直连加速源（避免大流量走代理）
   - DOMAIN-SUFFIX,hf-mirror.com,DIRECT
+  - DOMAIN-SUFFIX,modelscope.cn,DIRECT
+  - DOMAIN-SUFFIX,modelscope.ai,DIRECT
+  - DOMAIN-SUFFIX,wisemodel.cn,DIRECT
+  - DOMAIN-SUFFIX,cnb.cool,DIRECT
+  - DOMAIN-SUFFIX,gitcode.com,DIRECT
+  - DOMAIN-SUFFIX,gitcode.net,DIRECT
+  - DOMAIN-SUFFIX,gitee.com,DIRECT
+  - DOMAIN-SUFFIX,gitee.io,DIRECT
+  - DOMAIN-SUFFIX,npmmirror.com,DIRECT
+  - DOMAIN-SUFFIX,mirrorz.org,DIRECT
+  - DOMAIN-SUFFIX,goproxy.cn,DIRECT
+  - DOMAIN-SUFFIX,goproxy.io,DIRECT
+  - DOMAIN-SUFFIX,rsproxy.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.ustc.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.tuna.tsinghua.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.bfsu.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.sjtug.sjtu.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.nju.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.zju.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.pku.edu.cn,DIRECT
+  - DOMAIN-SUFFIX,mirrors.aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,mirrors.cloud.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,mirrors.huaweicloud.com,DIRECT
+  - DOMAIN-SUFFIX,repo.huaweicloud.com,DIRECT
+  - DOMAIN-SUFFIX,mirrors.163.com,DIRECT
+  - DOMAIN-SUFFIX,mirrors.volces.com,DIRECT
+  - DOMAIN-SUFFIX,ghproxy.net,DIRECT
+  - DOMAIN-SUFFIX,ghproxy.com,DIRECT
+  - DOMAIN-SUFFIX,gh-proxy.com,DIRECT
+  - DOMAIN-SUFFIX,ghfast.top,DIRECT
+  - DOMAIN-SUFFIX,bgithub.xyz,DIRECT
+  - DOMAIN-SUFFIX,kkgithub.com,DIRECT
+  - DOMAIN-SUFFIX,dockerproxy.com,DIRECT
+  - DOMAIN-SUFFIX,dockerproxy.net,DIRECT
+  - DOMAIN-SUFFIX,docker.1ms.run,DIRECT
+  - DOMAIN-SUFFIX,docker.xuanyuan.me,DIRECT
+  - DOMAIN-SUFFIX,daocloud.io,DIRECT
+  - DOMAIN-SUFFIX,bootcdn.net,DIRECT
+  - DOMAIN-SUFFIX,bootcdn.cn,DIRECT
+  - DOMAIN-SUFFIX,zstatic.net,DIRECT
+  - DOMAIN-SUFFIX,elemecdn.com,DIRECT
+  - DOMAIN-SUFFIX,bytecdntp.com,DIRECT
+  - DOMAIN-SUFFIX,update.hwdns.net,DIRECT
+  - DOMAIN-SUFFIX,123pan.com,DIRECT
+  - DOMAIN-SUFFIX,123pan.cn,DIRECT
+  - DOMAIN-SUFFIX,123684.com,DIRECT
+  - DOMAIN-SUFFIX,123865.com,DIRECT
+  - DOMAIN-SUFFIX,115cdn.net,DIRECT
+  - DOMAIN-SUFFIX,alipan.com,DIRECT
+  - DOMAIN-SUFFIX,aliyundrive.com,DIRECT
+  - DOMAIN,info.update.sony.net,DIRECT
   # 局域网与加密 DNS 引导；不影响家中 NAS / Home Assistant
   - DOMAIN,localhost,DIRECT
   - DOMAIN-SUFFIX,local,DIRECT
@@ -955,7 +1158,9 @@ rules:
   - DOMAIN-SUFFIX,minimaxi.com,DIRECT
   - DOMAIN-SUFFIX,xingyeai.com,DIRECT
   - DOMAIN-SUFFIX,codebuddy.cn,DIRECT
+  - DOMAIN-SUFFIX,codebuddy.ai,DIRECT
   - DOMAIN-SUFFIX,workbuddy.cn,DIRECT
+  - DOMAIN-SUFFIX,workbuddy.ai,DIRECT
   - DOMAIN-SUFFIX,obriccloud.com,DIRECT
   - DOMAIN-SUFFIX,oceancloudapi.com,DIRECT
   - DOMAIN-SUFFIX,myparallelstory.com,DIRECT
@@ -1046,224 +1251,240 @@ rules:
   - DOMAIN-SUFFIX,yiyan.baidu.com,DIRECT
   - DOMAIN-SUFFIX,tongyi.aliyun.com,DIRECT
   - DOMAIN-SUFFIX,qianwen.aliyun.com,DIRECT
-  # 国外 AI：ChatGPT / Claude / Gemini / Copilot / Perplexity / Grok / Cursor 等；优先于微软及通用服务
-  - DOMAIN,openaiapi-site.azureedge.net,AI服务
-  - DOMAIN,openaiassets.blob.core.windows.net,AI服务
-  - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,AI服务
-  - DOMAIN,openaicom.imgix.net,AI服务
-  - DOMAIN,openaicomproductionae4b.blob.core.windows.net,AI服务
-  - DOMAIN,production-openaicom-storage.azureedge.net,AI服务
-  - DOMAIN,ppl-ai-file-upload.s3.amazonaws.com,AI服务
-  - DOMAIN,pplx-res.cloudinary.com,AI服务
-  - DOMAIN,ai.google.dev,AI服务
-  - DOMAIN,alkalicore-pa.clients6.google.com,AI服务
-  - DOMAIN,alkalimakersuite-pa.clients6.google.com,AI服务
-  - DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com,AI服务
-  - DOMAIN,geminiweb-pa.clients.google.com,AI服务
-  - DOMAIN,geminiweb-pa.clients6.google.com,AI服务
-  - DOMAIN,appsgenaiserver-pa.clients.google.com,AI服务
-  - DOMAIN,appsgenaiserver-pa.clients6.google.com,AI服务
-  - DOMAIN,appsgenaiserver-pa.googleapis.com,AI服务
-  - DOMAIN,cloudaicompanion.googleapis.com,AI服务
-  - DOMAIN,cloudcode-pa.googleapis.com,AI服务
-  - DOMAIN,daily-cloudcode-pa.googleapis.com,AI服务
-  - DOMAIN,notebooklm-pa.googleapis.com,AI服务
-  - DOMAIN,notebooklm.googleapis.com,AI服务
-  - DOMAIN,antigravity-pa.googleapis.com,AI服务
-  - DOMAIN,antigravity.googleapis.com,AI服务
-  - DOMAIN,copilot-proxy.githubusercontent.com,AI服务
-  - DOMAIN,copilot-workspace.githubnext.com,AI服务
-  - DOMAIN,production-copilot-host-westus.webpubsub.azure.com,AI服务
-  - DOMAIN,copilotprodattachments.blob.core.windows.net,AI服务
-  - DOMAIN,servd-anthropic-website.b-cdn.net,AI服务
-  - DOMAIN-SUFFIX,perplexity.com,AI服务
-  - DOMAIN-SUFFIX,muse.ai,AI服务
-  - DOMAIN-SUFFIX,coderabbit.ai,AI服务
-  - DOMAIN-SUFFIX,copilot-stg.com,AI服务
-  - DOMAIN-SUFFIX,copilot.com,AI服务
-  - DOMAIN-SUFFIX,deepwiki.com,AI服务
-  - DOMAIN-SUFFIX,deepwiki.org,AI服务
-  - DOMAIN-SUFFIX,clipdrop.co,AI服务
-  - DOMAIN-SUFFIX,jasper.ai,AI服务
-  - DOMAIN-SUFFIX,typesafe.ai,AI服务
-  - DOMAIN-SUFFIX,kimi.ai,AI服务
-  - DOMAIN-SUFFIX,moonshot.ai,AI服务
-  - DOMAIN-SUFFIX,meta.ai,AI服务
-  - DOMAIN-SUFFIX,metaaivm.com,AI服务
-  - DOMAIN-SUFFIX,metaaiusercontent.com,AI服务
-  - DOMAIN-SUFFIX,pplx.ai,AI服务
-  - DOMAIN-SUFFIX,agentclientprotocol.com,AI服务
-  - DOMAIN-SUFFIX,anythingllm.com,AI服务
-  - DOMAIN-SUFFIX,arena.ai,AI服务
-  - DOMAIN-SUFFIX,artificialanalysis.ai,AI服务
-  - DOMAIN-SUFFIX,chutes.ai,AI服务
-  - DOMAIN-SUFFIX,clawhub.ai,AI服务
-  - DOMAIN-SUFFIX,cline.bot,AI服务
-  - DOMAIN-SUFFIX,commandcode.ai,AI服务
-  - DOMAIN-SUFFIX,context7.com,AI服务
-  - DOMAIN-SUFFIX,crewai.com,AI服务
-  - DOMAIN-SUFFIX,poe.com,AI服务
-  - DOMAIN-SUFFIX,diabrowser.com,AI服务
-  - DOMAIN-SUFFIX,diabrowser.engineering,AI服务
-  - DOMAIN-SUFFIX,dify.ai,AI服务
-  - DOMAIN-SUFFIX,dreamgen.com,AI服务
-  - DOMAIN-SUFFIX,duck.ai,AI服务
-  - DOMAIN-SUFFIX,h2o.ai,AI服务
-  - DOMAIN-SUFFIX,claudeusercontent.com,AI服务
-  - DOMAIN-SUFFIX,claudestudio.com,AI服务
-  - DOMAIN-SUFFIX,claudepages.dev,AI服务
-  - DOMAIN-SUFFIX,kiro.dev,AI服务
-  - DOMAIN-SUFFIX,langchain.com,AI服务
-  - DOMAIN-SUFFIX,lmstudio.ai,AI服务
-  - DOMAIN-SUFFIX,lovart.ai,AI服务
-  - DOMAIN-SUFFIX,magnific.com,AI服务
-  - DOMAIN-SUFFIX,midjourney.com,AI服务
-  - DOMAIN-SUFFIX,minimax.io,AI服务
-  - DOMAIN-SUFFIX,mistral.ai,AI服务
-  - DOMAIN-SUFFIX,mozilla.ai,AI服务
-  - DOMAIN-SUFFIX,notegpt.io,AI服务
-  - DOMAIN-SUFFIX,nousresearch.com,AI服务
-  - DOMAIN-SUFFIX,novelai.net,AI服务
-  - DOMAIN-SUFFIX,ollama.com,AI服务
-  - DOMAIN-SUFFIX,openart.ai,AI服务
-  - DOMAIN-SUFFIX,openclaw.ai,AI服务
-  - DOMAIN-SUFFIX,opencode.ai,AI服务
-  - DOMAIN-SUFFIX,openrouter.ai,AI服务
-  - DOMAIN-SUFFIX,openspec.dev,AI服务
-  - DOMAIN-SUFFIX,plannotator.ai,AI服务
-  - DOMAIN-SUFFIX,qoder.com,AI服务
-  - DOMAIN-SUFFIX,sider.ai,AI服务
-  - DOMAIN-SUFFIX,spicywriter.com,AI服务
-  - DOMAIN-SUFFIX,syntx.ai,AI服务
-  - DOMAIN-SUFFIX,talkai.info,AI服务
-  - DOMAIN-SUFFIX,tapnow.ai,AI服务
-  - DOMAIN-SUFFIX,tripo3d.ai,AI服务
-  - DOMAIN-SUFFIX,elevenlabs.com,AI服务
-  - DOMAIN-SUFFIX,elevenlabs.io,AI服务
-  - DOMAIN-SUFFIX,envato-static.com,AI服务
-  - DOMAIN-SUFFIX,envato.com,AI服务
-  - DOMAIN-SUFFIX,envatousercontent.com,AI服务
-  - DOMAIN-SUFFIX,themeforest.net,AI服务
-  - DOMAIN-SUFFIX,liveperson.net,AI服务
-  - DOMAIN-SUFFIX,lpsnmedia.net,AI服务
-  - DOMAIN-SUFFIX,oaiusercontent.com,AI服务
-  - DOMAIN-SUFFIX,openai.com,AI服务
-  - DOMAIN-SUFFIX,chatgpt.site,AI服务
-  - DOMAIN-SUFFIX,crixet.com,AI服务
-  - DOMAIN-SUFFIX,oaistatic.com,AI服务
-  - DOMAIN-SUFFIX,oaistatsig.com,AI服务
-  - DOMAIN-SUFFIX,openai.org,AI服务
-  - DOMAIN-SUFFIX,chat.com,AI服务
-  - DOMAIN-SUFFIX,chatgpt.com,AI服务
-  - DOMAIN-SUFFIX,sora.com,AI服务
-  - DOMAIN-SUFFIX,claudemcpcontent.com,AI服务
-  - DOMAIN-SUFFIX,claudemcpclient.com,AI服务
-  - DOMAIN-SUFFIX,claudeacademy.com,AI服务
-  - DOMAIN-SUFFIX,claude.site,AI服务
-  - DOMAIN-SUFFIX,claude.new,AI服务
-  - DOMAIN-SUFFIX,perplexity.ai,AI服务
-  - DOMAIN-SUFFIX,cohere.com,AI服务
-  - DOMAIN-SUFFIX,cohere.ai,AI服务
-  - DOMAIN-SUFFIX,devin.ai,AI服务
-  - DOMAIN-SUFFIX,poecdn.net,AI服务
-  - DOMAIN-SUFFIX,cerebras.ai,AI服务
-  - DOMAIN-SUFFIX,comfy.org,AI服务
-  - DOMAIN-SUFFIX,comfyci.org,AI服务
-  - DOMAIN-SUFFIX,comfyregistry.org,AI服务
-  - DOMAIN-SUFFIX,oystermercury.top,AI服务
+  # 国内可直连 / 无大陆封锁的 AI 与本地模型工具
+  - DOMAIN-SUFFIX,kimi.ai,DIRECT
+  - DOMAIN-SUFFIX,moonshot.ai,DIRECT
+  - DOMAIN-SUFFIX,qoder.com,DIRECT
+  - DOMAIN-SUFFIX,minimax.io,DIRECT
+  - DOMAIN-SUFFIX,ollama.com,DIRECT
+  - DOMAIN-SUFFIX,lmstudio.ai,DIRECT
+  - DOMAIN-SUFFIX,anythingllm.com,DIRECT
+  - DOMAIN-SUFFIX,dify.ai,DIRECT
+  - DOMAIN-SUFFIX,comfy.org,DIRECT
+  - DOMAIN-SUFFIX,comfyci.org,DIRECT
+  - DOMAIN-SUFFIX,comfyregistry.org,DIRECT
+  - DOMAIN-SUFFIX,langchain.com,DIRECT
+  - DOMAIN-SUFFIX,deepwiki.com,DIRECT
+  - DOMAIN-SUFFIX,deepwiki.org,DIRECT
+  - DOMAIN-SUFFIX,context7.com,DIRECT
+  - DOMAIN-SUFFIX,youmind.ai,DIRECT
+  - DOMAIN-SUFFIX,youmind.com,DIRECT
+  - DOMAIN-SUFFIX,youmind.site,DIRECT
+  # 国外 AI 分组：ChatGPT / Google AI / Grok / 其他AI；优先于微软及通用服务
+  # --- ChatGPT (OpenAI / Sora / LiveKit Voice) ---
+  - DOMAIN,openaiapi-site.azureedge.net,ChatGPT
+  - DOMAIN,openaiassets.blob.core.windows.net,ChatGPT
+  - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,ChatGPT
+  - DOMAIN,openaicom.imgix.net,ChatGPT
+  - DOMAIN,openaicomproductionae4b.blob.core.windows.net,ChatGPT
+  - DOMAIN,production-openaicom-storage.azureedge.net,ChatGPT
+  - DOMAIN,openai.qualtrics.com,ChatGPT
+  - DOMAIN,o33249.ingest.sentry.io,ChatGPT
+  - DOMAIN,o33249.ingest.us.sentry.io,ChatGPT
+  - DOMAIN,browser-intake-datadoghq.com,ChatGPT
+  - DOMAIN-SUFFIX,openai.com,ChatGPT
+  - DOMAIN-SUFFIX,openai.org,ChatGPT
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,ChatGPT
+  - DOMAIN-SUFFIX,oaiusercontent.com,ChatGPT
+  - DOMAIN-SUFFIX,oaistatic.com,ChatGPT
+  - DOMAIN-SUFFIX,oaistatsig.com,ChatGPT
+  - DOMAIN-SUFFIX,chatgpt.com,ChatGPT
+  - DOMAIN-SUFFIX,chatgpt.site,ChatGPT
+  - DOMAIN-SUFFIX,chatgpt.org,ChatGPT
+  - DOMAIN-SUFFIX,chat.com,ChatGPT
+  - DOMAIN-SUFFIX,ai.com,ChatGPT
+  - DOMAIN-SUFFIX,sora.com,ChatGPT
+  - DOMAIN-SUFFIX,crixet.com,ChatGPT
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,ChatGPT
+  - DOMAIN-SUFFIX,host.livekit.cloud,ChatGPT
+  - DOMAIN-SUFFIX,turn.livekit.cloud,ChatGPT
+  # --- Google AI (Gemini / AI Studio / NotebookLM / DeepMind / Antigravity / Labs) ---
+  - DOMAIN,ai.google.dev,Google AI
+  - DOMAIN,alkalicore-pa.clients6.google.com,Google AI
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,Google AI
+  - DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com,Google AI
+  - DOMAIN,geminiweb-pa.clients.google.com,Google AI
+  - DOMAIN,geminiweb-pa.clients6.google.com,Google AI
+  - DOMAIN,appsgenaiserver-pa.clients.google.com,Google AI
+  - DOMAIN,appsgenaiserver-pa.clients6.google.com,Google AI
+  - DOMAIN,appsgenaiserver-pa.googleapis.com,Google AI
+  - DOMAIN,cloudaicompanion.googleapis.com,Google AI
+  - DOMAIN,cloudcode-pa.googleapis.com,Google AI
+  - DOMAIN,daily-cloudcode-pa.googleapis.com,Google AI
+  - DOMAIN,autopush-cloudcode-pa.googleapis.com,Google AI
+  - DOMAIN,staging-cloudcode-pa.googleapis.com,Google AI
+  - DOMAIN,notebooklm-pa.googleapis.com,Google AI
+  - DOMAIN,notebooklm.googleapis.com,Google AI
+  - DOMAIN,antigravity-pa.googleapis.com,Google AI
+  - DOMAIN,antigravity.googleapis.com,Google AI
+  - DOMAIN,daily-antigravity-pa.googleapis.com,Google AI
+  - DOMAIN,jetski-webchannel.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,jetski-pa.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,aiplatform.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,idx.google.com,Google AI
+  - DOMAIN-SUFFIX,studio.firebase.google.com,Google AI
+  - DOMAIN-SUFFIX,notebook.google,Google AI
+  - DOMAIN-SUFFIX,deepmind.google,Google AI
+  - DOMAIN-SUFFIX,antigravity-unleash.goog,Google AI
+  - DOMAIN-SUFFIX,antigravity.google,Google AI
+  - DOMAIN-SUFFIX,opal.google,Google AI
+  - DOMAIN-SUFFIX,flow.google,Google AI
+  - DOMAIN-SUFFIX,generativeai.google,Google AI
+  - DOMAIN-SUFFIX,labs.google,Google AI
+  - DOMAIN-SUFFIX,ai.studio,Google AI
+  - DOMAIN-SUFFIX,jules.google,Google AI
+  - DOMAIN-SUFFIX,notebooklm.google,Google AI
+  - DOMAIN-SUFFIX,gemini.google,Google AI
+  - DOMAIN-SUFFIX,deepmind.com,Google AI
+  - DOMAIN-SUFFIX,notebook.google.com,Google AI
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,opal.google.com,Google AI
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,aida.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,aicode.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,flow.google.com,Google AI
+  - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,stitch.withgoogle.com,Google AI
+  - DOMAIN-SUFFIX,makersuite.google.com,Google AI
+  - DOMAIN-SUFFIX,geller-pa.googleapis.com,Google AI
+  - DOMAIN-SUFFIX,notebooklm.google.com,Google AI
+  - DOMAIN-SUFFIX,aistudio.google.com,Google AI
+  - DOMAIN-SUFFIX,gemini.gstatic.com,Google AI
+  - DOMAIN-SUFFIX,labs.google.com,Google AI
+  - DOMAIN-SUFFIX,gemini.google.com,Google AI
+  - DOMAIN-SUFFIX,jules.google.com,Google AI
+  - DOMAIN-SUFFIX,bard.google.com,Google AI
+  - DOMAIN-SUFFIX,labstailwind.pa.googleapis.com,Google AI
+  # --- Grok (xAI) ---
+  - DOMAIN-SUFFIX,grok.com,Grok
+  - DOMAIN-SUFFIX,grokbot.com,Grok
+  - DOMAIN-SUFFIX,grokipedia.com,Grok
+  - DOMAIN-SUFFIX,grok.x.com,Grok
+  - DOMAIN-SUFFIX,x.ai,Grok
+  # --- HuggingFace (独立策略组) ---
   - DOMAIN-SUFFIX,hf.co,HuggingFace
   - DOMAIN-SUFFIX,hf.space,HuggingFace
   - DOMAIN-SUFFIX,huggingface.co,HuggingFace
-  - DOMAIN-SUFFIX,manus.im,AI服务
-  - DOMAIN-SUFFIX,manuscdn.com,AI服务
-  - DOMAIN-SUFFIX,grok.com,AI服务
-  - DOMAIN-SUFFIX,grokbot.com,AI服务
-  - DOMAIN-SUFFIX,grokipedia.com,AI服务
-  - DOMAIN-SUFFIX,x.ai,AI服务
-  - DOMAIN-SUFFIX,claude.dev,AI服务
-  - DOMAIN-SUFFIX,notebook.google,AI服务
-  - DOMAIN-SUFFIX,deepmind.google,AI服务
-  - DOMAIN-SUFFIX,antigravity-unleash.goog,AI服务
-  - DOMAIN-SUFFIX,antigravity.google,AI服务
-  - DOMAIN-SUFFIX,opal.google,AI服务
-  - DOMAIN-SUFFIX,flow.google,AI服务
-  - DOMAIN-SUFFIX,generativeai.google,AI服务
-  - DOMAIN-SUFFIX,labs.google,AI服务
-  - DOMAIN-SUFFIX,ai.studio,AI服务
-  - DOMAIN-SUFFIX,jules.google,AI服务
-  - DOMAIN-SUFFIX,notebooklm.google,AI服务
-  - DOMAIN-SUFFIX,gemini.google,AI服务
-  - DOMAIN-SUFFIX,deepmind.com,AI服务
-  - DOMAIN-SUFFIX,claude.com,AI服务
-  - DOMAIN-SUFFIX,claude.app,AI服务
-  - DOMAIN-SUFFIX,claude.ai,AI服务
-  - DOMAIN-SUFFIX,clau.de,AI服务
-  - DOMAIN-SUFFIX,chatbotclaude.com,AI服务
-  - DOMAIN-SUFFIX,antspace.dev,AI服务
-  - DOMAIN-SUFFIX,anthropic.team,AI服务
-  - DOMAIN-SUFFIX,anthropic.com,AI服务
-  - DOMAIN-SUFFIX,ant.dev,AI服务
-  - DOMAIN-SUFFIX,windsurf.com,AI服务
-  - DOMAIN-SUFFIX,windsurf.build,AI服务
-  - DOMAIN-SUFFIX,codeiumdata.com,AI服务
-  - DOMAIN-SUFFIX,codeium.com,AI服务
-  - DOMAIN-SUFFIX,jetbrains.ai,AI服务
-  - DOMAIN-SUFFIX,grazie.ai,AI服务
-  - DOMAIN-SUFFIX,githubcopilot.com,AI服务
-  - DOMAIN-SUFFIX,cursorvm.com,AI服务
-  - DOMAIN-SUFFIX,cursorapi.com,AI服务
-  - DOMAIN-SUFFIX,cursor.sh,AI服务
-  - DOMAIN-SUFFIX,cursor.com,AI服务
-  - DOMAIN-SUFFIX,groq.com,AI服务
-  - DOMAIN-SUFFIX,youmind.ai,AI服务
-  - DOMAIN-SUFFIX,youmind.com,AI服务
-  - DOMAIN-SUFFIX,youmind.site,AI服务
-  - DOMAIN-SUFFIX,cursor-cdn.com,AI服务
-  - DOMAIN-SUFFIX,grok.x.com,AI服务
-  - DOMAIN-SUFFIX,notebook.google.com,AI服务
-  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,opal.google.com,AI服务
-  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,aida.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,aicode.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,copilot.cloud.microsoft,AI服务
-  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,flow.google.com,AI服务
-  - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,stitch.withgoogle.com,AI服务
-  - DOMAIN-SUFFIX,makersuite.google.com,AI服务
-  - DOMAIN-SUFFIX,copilot.microsoft.com,AI服务
-  - DOMAIN-SUFFIX,geller-pa.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,notebooklm.google.com,AI服务
-  - DOMAIN-SUFFIX,host.livekit.cloud,AI服务
-  - DOMAIN-SUFFIX,aistudio.google.com,AI服务
-  - DOMAIN-SUFFIX,gemini.gstatic.com,AI服务
-  - DOMAIN-SUFFIX,labs.google.com,AI服务
-  - DOMAIN-SUFFIX,gemini.google.com,AI服务
-  - DOMAIN-SUFFIX,jules.google.com,AI服务
-  - DOMAIN-SUFFIX,bard.google.com,AI服务
-  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI服务
-  - DOMAIN-SUFFIX,turn.livekit.cloud,AI服务
-  - DOMAIN-SUFFIX,gateway.ai.cloudflare.com,AI服务
-  - DOMAIN-SUFFIX,coderabbit.gallery.vsassets.io,AI服务
-  - DOMAIN-SUFFIX,labstailwind.pa.googleapis.com,AI服务
-  - DOMAIN-SUFFIX,grazie.aws.intellij.net,AI服务
-  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,AI服务
-  - DOMAIN,browser-intake-datadoghq.com,AI服务
-  - DOMAIN,o33249.ingest.sentry.io,AI服务
-  - DOMAIN,o33249.ingest.us.sentry.io,AI服务
-  - DOMAIN,openai.qualtrics.com,AI服务
-  - DOMAIN,copilot-telemetry-service.githubusercontent.com,AI服务
-  - DOMAIN,copilot-telemetry.githubusercontent.com,AI服务
-  - DOMAIN,http-intake.logs.us5.datadoghq.com,AI服务
-  - DOMAIN,o1158394.ingest.us.sentry.io,AI服务
-  - DOMAIN-SUFFIX,coze.com,AI服务
-  - DOMAIN-SUFFIX,marscode.com,AI服务
-  - DOMAIN-SUFFIX,trae.ai,AI服务
-  - DOMAIN-SUFFIX,cici.com,AI服务
-  - DOMAIN-SUFFIX,ciciai.com,AI服务
-  - DOMAIN-SUFFIX,ciciaicdn.com,AI服务
-  - DOMAIN-SUFFIX,dola.com,AI服务
+  # --- 其他AI (Claude / Perplexity / Copilot / Cursor / Windsurf / Poe 等) ---
+  - DOMAIN,ppl-ai-file-upload.s3.amazonaws.com,其他AI
+  - DOMAIN,pplx-res.cloudinary.com,其他AI
+  - DOMAIN,copilot-proxy.githubusercontent.com,其他AI
+  - DOMAIN,copilot-workspace.githubnext.com,其他AI
+  - DOMAIN,production-copilot-host-westus.webpubsub.azure.com,其他AI
+  - DOMAIN,copilotprodattachments.blob.core.windows.net,其他AI
+  - DOMAIN,servd-anthropic-website.b-cdn.net,其他AI
+  - DOMAIN,copilot-telemetry-service.githubusercontent.com,其他AI
+  - DOMAIN,copilot-telemetry.githubusercontent.com,其他AI
+  - DOMAIN,http-intake.logs.us5.datadoghq.com,其他AI
+  - DOMAIN,o1158394.ingest.us.sentry.io,其他AI
+  - DOMAIN-SUFFIX,perplexity.com,其他AI
+  - DOMAIN-SUFFIX,muse.ai,其他AI
+  - DOMAIN-SUFFIX,coderabbit.ai,其他AI
+  - DOMAIN-SUFFIX,copilot-stg.com,其他AI
+  - DOMAIN-SUFFIX,copilot.com,其他AI
+  - DOMAIN-SUFFIX,clipdrop.co,其他AI
+  - DOMAIN-SUFFIX,jasper.ai,其他AI
+  - DOMAIN-SUFFIX,typesafe.ai,其他AI
+  - DOMAIN-SUFFIX,meta.ai,其他AI
+  - DOMAIN-SUFFIX,metaaivm.com,其他AI
+  - DOMAIN-SUFFIX,metaaiusercontent.com,其他AI
+  - DOMAIN-SUFFIX,pplx.ai,其他AI
+  - DOMAIN-SUFFIX,agentclientprotocol.com,其他AI
+  - DOMAIN-SUFFIX,arena.ai,其他AI
+  - DOMAIN-SUFFIX,artificialanalysis.ai,其他AI
+  - DOMAIN-SUFFIX,chutes.ai,其他AI
+  - DOMAIN-SUFFIX,clawhub.ai,其他AI
+  - DOMAIN-SUFFIX,cline.bot,其他AI
+  - DOMAIN-SUFFIX,commandcode.ai,其他AI
+  - DOMAIN-SUFFIX,crewai.com,其他AI
+  - DOMAIN-SUFFIX,poe.com,其他AI
+  - DOMAIN-SUFFIX,diabrowser.com,其他AI
+  - DOMAIN-SUFFIX,diabrowser.engineering,其他AI
+  - DOMAIN-SUFFIX,dreamgen.com,其他AI
+  - DOMAIN-SUFFIX,duck.ai,其他AI
+  - DOMAIN-SUFFIX,h2o.ai,其他AI
+  - DOMAIN-SUFFIX,claudeusercontent.com,其他AI
+  - DOMAIN-SUFFIX,claudestudio.com,其他AI
+  - DOMAIN-SUFFIX,claudepages.dev,其他AI
+  - DOMAIN-SUFFIX,kiro.dev,其他AI
+  - DOMAIN-SUFFIX,lovart.ai,其他AI
+  - DOMAIN-SUFFIX,magnific.com,其他AI
+  - DOMAIN-SUFFIX,midjourney.com,其他AI
+  - DOMAIN-SUFFIX,mistral.ai,其他AI
+  - DOMAIN-SUFFIX,mozilla.ai,其他AI
+  - DOMAIN-SUFFIX,notegpt.io,其他AI
+  - DOMAIN-SUFFIX,nousresearch.com,其他AI
+  - DOMAIN-SUFFIX,novelai.net,其他AI
+  - DOMAIN-SUFFIX,openart.ai,其他AI
+  - DOMAIN-SUFFIX,openclaw.ai,其他AI
+  - DOMAIN-SUFFIX,opencode.ai,其他AI
+  - DOMAIN-SUFFIX,openrouter.ai,其他AI
+  - DOMAIN-SUFFIX,openspec.dev,其他AI
+  - DOMAIN-SUFFIX,plannotator.ai,其他AI
+  - DOMAIN-SUFFIX,sider.ai,其他AI
+  - DOMAIN-SUFFIX,spicywriter.com,其他AI
+  - DOMAIN-SUFFIX,syntx.ai,其他AI
+  - DOMAIN-SUFFIX,talkai.info,其他AI
+  - DOMAIN-SUFFIX,tapnow.ai,其他AI
+  - DOMAIN-SUFFIX,tripo3d.ai,其他AI
+  - DOMAIN-SUFFIX,elevenlabs.com,其他AI
+  - DOMAIN-SUFFIX,elevenlabs.io,其他AI
+  - DOMAIN-SUFFIX,envato-static.com,其他AI
+  - DOMAIN-SUFFIX,envato.com,其他AI
+  - DOMAIN-SUFFIX,envatousercontent.com,其他AI
+  - DOMAIN-SUFFIX,themeforest.net,其他AI
+  - DOMAIN-SUFFIX,liveperson.net,其他AI
+  - DOMAIN-SUFFIX,lpsnmedia.net,其他AI
+  - DOMAIN-SUFFIX,claudemcpcontent.com,其他AI
+  - DOMAIN-SUFFIX,claudemcpclient.com,其他AI
+  - DOMAIN-SUFFIX,claudeacademy.com,其他AI
+  - DOMAIN-SUFFIX,claude.site,其他AI
+  - DOMAIN-SUFFIX,claude.new,其他AI
+  - DOMAIN-SUFFIX,perplexity.ai,其他AI
+  - DOMAIN-SUFFIX,cohere.com,其他AI
+  - DOMAIN-SUFFIX,cohere.ai,其他AI
+  - DOMAIN-SUFFIX,devin.ai,其他AI
+  - DOMAIN-SUFFIX,poecdn.net,其他AI
+  - DOMAIN-SUFFIX,cerebras.ai,其他AI
+  - DOMAIN-SUFFIX,oystermercury.top,其他AI
+  - DOMAIN-SUFFIX,manus.im,其他AI
+  - DOMAIN-SUFFIX,manuscdn.com,其他AI
+  - DOMAIN-SUFFIX,claude.dev,其他AI
+  - DOMAIN-SUFFIX,claude.com,其他AI
+  - DOMAIN-SUFFIX,claude.app,其他AI
+  - DOMAIN-SUFFIX,claude.ai,其他AI
+  - DOMAIN-SUFFIX,clau.de,其他AI
+  - DOMAIN-SUFFIX,chatbotclaude.com,其他AI
+  - DOMAIN-SUFFIX,antspace.dev,其他AI
+  - DOMAIN-SUFFIX,anthropic.team,其他AI
+  - DOMAIN-SUFFIX,anthropic.com,其他AI
+  - DOMAIN-SUFFIX,ant.dev,其他AI
+  - DOMAIN-SUFFIX,windsurf.com,其他AI
+  - DOMAIN-SUFFIX,windsurf.build,其他AI
+  - DOMAIN-SUFFIX,codeiumdata.com,其他AI
+  - DOMAIN-SUFFIX,codeium.com,其他AI
+  - DOMAIN-SUFFIX,jetbrains.ai,其他AI
+  - DOMAIN-SUFFIX,grazie.ai,其他AI
+  - DOMAIN-SUFFIX,githubcopilot.com,其他AI
+  - DOMAIN-SUFFIX,cursorvm.com,其他AI
+  - DOMAIN-SUFFIX,cursorapi.com,其他AI
+  - DOMAIN-SUFFIX,cursor.sh,其他AI
+  - DOMAIN-SUFFIX,cursor.com,其他AI
+  - DOMAIN-SUFFIX,groq.com,其他AI
+  - DOMAIN-SUFFIX,cursor-cdn.com,其他AI
+  - DOMAIN-SUFFIX,copilot.cloud.microsoft,其他AI
+  - DOMAIN-SUFFIX,copilot.microsoft.com,其他AI
+  - DOMAIN-SUFFIX,gateway.ai.cloudflare.com,其他AI
+  - DOMAIN-SUFFIX,coderabbit.gallery.vsassets.io,其他AI
+  - DOMAIN-SUFFIX,grazie.aws.intellij.net,其他AI
+  - DOMAIN-SUFFIX,coze.com,其他AI
+  - DOMAIN-SUFFIX,marscode.com,其他AI
+  - DOMAIN-SUFFIX,trae.ai,其他AI
+  - DOMAIN-SUFFIX,cici.com,其他AI
+  - DOMAIN-SUFFIX,ciciai.com,其他AI
+  - DOMAIN-SUFFIX,ciciaicdn.com,其他AI
+  - DOMAIN-SUFFIX,dola.com,其他AI
   # YouTube
   - DOMAIN,yt3.googleusercontent.com,YouTube
   - DOMAIN-SUFFIX,youtube,YouTube
@@ -1732,7 +1953,7 @@ rules:
   - DOMAIN-SUFFIX,disney.co.uk,其他流媒体
   - DOMAIN-SUFFIX,disney.co.th,其他流媒体
   - DOMAIN-SUFFIX,disney-portal.my.onetrust.com,其他流媒体
-  - DOMAIN-SUFFIX,shanghaidisneyresort.com,其他流媒体
+  - DOMAIN-SUFFIX,shanghaidisneyresort.com,DIRECT
   - DOMAIN,disney.my.sentry.io,其他流媒体
   - DOMAIN-SUFFIX,hbo,其他流媒体
   - DOMAIN-SUFFIX,beforeigners.com,其他流媒体
@@ -1821,8 +2042,8 @@ rules:
   - DOMAIN-SUFFIX,primevideo.tv,其他流媒体
   - DOMAIN-SUFFIX,pv-cdn.net,其他流媒体
   - DOMAIN-SUFFIX,prod.service.minerva.devices.a2z.com,其他流媒体
-  - DOMAIN-SUFFIX,amazonprimevideo.cn,其他流媒体
-  - DOMAIN-SUFFIX,amazonprimevideo.com.cn,其他流媒体
+  - DOMAIN-SUFFIX,amazonprimevideo.cn,DIRECT
+  - DOMAIN-SUFFIX,amazonprimevideo.com.cn,DIRECT
   - DOMAIN,audio-ak-spotify-com.akamaized.net,其他流媒体
   - DOMAIN,audio4-ak-spotify-com.akamaized.net,其他流媒体
   - DOMAIN,cdn-spotify-experiments.conductrics.com,其他流媒体
@@ -1886,7 +2107,14 @@ rules:
   - DOMAIN-SUFFIX,twitchcdn.net,其他流媒体
   - DOMAIN-SUFFIX,twitchcon.com,其他流媒体
   - DOMAIN-SUFFIX,twitchsvc.net,其他流媒体
-  # GitHub 常规服务走国外代理；GitHub Copilot 已优先归 AI
+  # GitHub / ghcr / npm 官方源走国外代理；GitHub Copilot 已优先归 其他AI
+  - DOMAIN,github-api.arkoselabs.com,节点选择
+  - DOMAIN,github-cloud.s3.amazonaws.com,节点选择
+  - DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com,节点选择
+  - DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com,节点选择
+  - DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com,节点选择
+  - DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com,节点选择
+  - DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com,节点选择
   - DOMAIN-SUFFIX,github.com,节点选择
   - DOMAIN-SUFFIX,githubusercontent.com,节点选择
   - DOMAIN-SUFFIX,githubassets.com,节点选择
@@ -1895,6 +2123,28 @@ rules:
   - DOMAIN-SUFFIX,github.dev,节点选择
   - DOMAIN-SUFFIX,githubnext.com,节点选择
   - DOMAIN-SUFFIX,githubstatus.com,节点选择
+  - DOMAIN-SUFFIX,atom.io,节点选择
+  - DOMAIN-SUFFIX,dependabot.com,节点选择
+  - DOMAIN-SUFFIX,gh.io,节点选择
+  - DOMAIN-SUFFIX,ghcr.io,节点选择
+  - DOMAIN-SUFFIX,ghe.com,节点选择
+  - DOMAIN-SUFFIX,git.io,节点选择
+  - DOMAIN-SUFFIX,github.ai,节点选择
+  - DOMAIN-SUFFIX,github.blog,节点选择
+  - DOMAIN-SUFFIX,github.career,节点选择
+  - DOMAIN-SUFFIX,github.community,节点选择
+  - DOMAIN-SUFFIX,githubhackathon.com,节点选择
+  - DOMAIN-SUFFIX,githubpreview.dev,节点选择
+  - DOMAIN-SUFFIX,githubsupport.com,节点选择
+  - DOMAIN-SUFFIX,githubuniverse.com,节点选择
+  - DOMAIN-SUFFIX,myoctocat.com,节点选择
+  - DOMAIN-SUFFIX,octocaptcha.com,节点选择
+  - DOMAIN-SUFFIX,opensource.guide,节点选择
+  - DOMAIN-SUFFIX,repo.new,节点选择
+  - DOMAIN-SUFFIX,thegithubshop.com,节点选择
+  - DOMAIN-SUFFIX,npm.community,节点选择
+  - DOMAIN-SUFFIX,npmjs.com,节点选择
+  - DOMAIN-SUFFIX,npmjs.org,节点选择
   # Apple：包括 iCloud、App Store、推送和 Apple TV+；默认直连
   - DOMAIN,apple.com.akadns.net,Apple服务
   - DOMAIN,configuration-lb.ls-apple.com.akadns.net,Apple服务
@@ -3688,7 +3938,144 @@ rules:
   - DOMAIN,ocsp2.apple.com,Apple服务
   - DOMAIN,valid.apple.com,Apple服务
   - DOMAIN,valid.origin-apple.com.akadns.net,Apple服务
-  # 微软：包括 Microsoft 365 / OneDrive / Windows / Xbox；Copilot 已先归 AI
+  # 微软中国 / 世纪互联 / 必应中国直连（优先于微软服务，避免被 bing.com / windowssearch.com 遮蔽）
+  - DOMAIN,cn.windowssearch.com,DIRECT
+  - DOMAIN,bj1.api.bing.com,DIRECT
+  - DOMAIN-SUFFIX,cn.bing.com,DIRECT
+  - DOMAIN-SUFFIX,cn.bing.net,DIRECT
+  - DOMAIN-SUFFIX,cn.mm.bing.net,DIRECT
+  - DOMAIN-SUFFIX,bing.com.cn,DIRECT
+  - DOMAIN-SUFFIX,sharepoint.cn,DIRECT
+  - DOMAIN-SUFFIX,dynamics.cn,DIRECT
+  - DOMAIN-SUFFIX,engkoo.com,DIRECT
+  - DOMAIN-SUFFIX,lync.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoft-smb.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-i.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-m-i.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-m.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-p-i.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-p-i.net.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-p.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline-p.net.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftonline.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftstore.com.cn,DIRECT
+  - DOMAIN-SUFFIX,microsofttranslator-int.cn,DIRECT
+  - DOMAIN-SUFFIX,msauth.cn,DIRECT
+  - DOMAIN-SUFFIX,msauthimages.cn,DIRECT
+  - DOMAIN-SUFFIX,msftauth.cn,DIRECT
+  - DOMAIN-SUFFIX,msftauthimages.cn,DIRECT
+  - DOMAIN-SUFFIX,mspil.cn,DIRECT
+  - DOMAIN-SUFFIX,msra.cn,DIRECT
+  - DOMAIN-SUFFIX,o365cn.com,DIRECT
+  - DOMAIN-SUFFIX,o365files.cn,DIRECT
+  - DOMAIN-SUFFIX,office365-net.cn,DIRECT
+  - DOMAIN-SUFFIX,office365.cn,DIRECT
+  - DOMAIN-SUFFIX,officeplus.cn,DIRECT
+  - DOMAIN-SUFFIX,officewebapps.cn,DIRECT
+  - DOMAIN-SUFFIX,onmschina.cn,DIRECT
+  - DOMAIN-SUFFIX,outlook.cn,DIRECT
+  - DOMAIN-SUFFIX,pbiwebcontent.cn,DIRECT
+  - DOMAIN-SUFFIX,powerapps.cn,DIRECT
+  - DOMAIN-SUFFIX,powerappsportals.cn,DIRECT
+  - DOMAIN-SUFFIX,powerautomate.cn,DIRECT
+  - DOMAIN-SUFFIX,powerbi.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftnews.cn,DIRECT
+  - DOMAIN-SUFFIX,msn.cn,DIRECT
+  - DOMAIN-SUFFIX,browser.events.data.msn.cn,DIRECT
+  - DOMAIN-SUFFIX,xboxlive.cn,DIRECT
+  - DOMAIN-SUFFIX,21vbc.com,DIRECT
+  - DOMAIN-SUFFIX,21vbluecloud.com,DIRECT
+  - DOMAIN-SUFFIX,21vbluecloud.net,DIRECT
+  - DOMAIN-SUFFIX,aadrm.cn,DIRECT
+  - DOMAIN-SUFFIX,aggresmart.com,DIRECT
+  - DOMAIN-SUFFIX,apihub-internal.cn,DIRECT
+  - DOMAIN-SUFFIX,appserviceenvironment.cn,DIRECT
+  - DOMAIN-SUFFIX,azcrmc-test.cn,DIRECT
+  - DOMAIN-SUFFIX,azcrmc.cn,DIRECT
+  - DOMAIN-SUFFIX,azk8s.cn,DIRECT
+  - DOMAIN-SUFFIX,aznbcontent.cn,DIRECT
+  - DOMAIN-SUFFIX,aztask.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-api.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-apihub.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-automation.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-connectedvehicles-stage.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-connectedvehicles.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-devices-provisioning.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-devices.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-mobile.cn,DIRECT
+  - DOMAIN-SUFFIX,azure.cn,DIRECT
+  - DOMAIN-SUFFIX,azurecr-test.cn,DIRECT
+  - DOMAIN-SUFFIX,azurecr.cn,DIRECT
+  - DOMAIN-SUFFIX,azurehdinsight.cn,DIRECT
+  - DOMAIN-SUFFIX,azureiotsuite.cn,DIRECT
+  - DOMAIN-SUFFIX,azuremresolver.cn,DIRECT
+  - DOMAIN-SUFFIX,azureprivatedns.cn,DIRECT
+  - DOMAIN-SUFFIX,azurerms.cn,DIRECT
+  - DOMAIN-SUFFIX,azuresandbox.cn,DIRECT
+  - DOMAIN-SUFFIX,b2clogin.cn,DIRECT
+  - DOMAIN-SUFFIX,b3itech.cn,DIRECT
+  - DOMAIN-SUFFIX,blueaggrestore.com,DIRECT
+  - DOMAIN-SUFFIX,bluecloudprod.com,DIRECT
+  - DOMAIN-SUFFIX,cegid-cloud.cn,DIRECT
+  - DOMAIN-SUFFIX,chinacloud-mobile.cn,DIRECT
+  - DOMAIN-SUFFIX,chinacloudapi.cn,DIRECT
+  - DOMAIN-SUFFIX,chinacloudapp.cn,DIRECT
+  - DOMAIN-SUFFIX,chinacloudsites.cn,DIRECT
+  - DOMAIN-SUFFIX,hdinsightservices.cn,DIRECT
+  - DOMAIN-SUFFIX,management-azure-devices-provisioning.cn,DIRECT
+  - DOMAIN-SUFFIX,management-azure-devices.cn,DIRECT
+  - DOMAIN-SUFFIX,mcchcdn.com,DIRECT
+  - DOMAIN-SUFFIX,mgmt-azure-api.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftazurestatus.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftmetrics.cn,DIRECT
+  - DOMAIN-SUFFIX,mncmsidlab1.cn,DIRECT
+  - DOMAIN-SUFFIX,msappproxy.cn,DIRECT
+  - DOMAIN-SUFFIX,mschcdn.com,DIRECT
+  - DOMAIN-SUFFIX,msftcloudes.cn,DIRECT
+  - DOMAIN-SUFFIX,msidentity.cn,DIRECT
+  - DOMAIN-SUFFIX,msidlabpbmc.cn,DIRECT
+  - DOMAIN-SUFFIX,sovcloud-mx.cn,DIRECT
+  - DOMAIN-SUFFIX,sovcloud-static.cn,DIRECT
+  - DOMAIN-SUFFIX,sovcloud-usercontent.cn,DIRECT
+  - DOMAIN-SUFFIX,sovcloud.cn,DIRECT
+  - DOMAIN-SUFFIX,trafficmanager.cn,DIRECT
+  - DOMAIN-SUFFIX,trustcenter.cn,DIRECT
+  - DOMAIN-SUFFIX,windowsazure.cn,DIRECT
+  - DOMAIN-SUFFIX,windowsazurestatus.cn,DIRECT
+  - DOMAIN-SUFFIX,azchcdna.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnb.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnc.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnd.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdne.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnf.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdng.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnh.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdni.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnj.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnk.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnl.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnm.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnn.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdno.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnp.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnq.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdnr.com,DIRECT
+  - DOMAIN-SUFFIX,azchcdns.com,DIRECT
+  - DOMAIN-SUFFIX,azure-dns.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-1.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-2.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-3.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-4.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-5.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-6.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-7.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-8.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-9.cn,DIRECT
+  - DOMAIN-SUFFIX,azure-dns-10.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftreactor.cn,DIRECT
+  - DOMAIN-SUFFIX,microsoftreactor.com.cn,DIRECT
+  - DOMAIN-SUFFIX,reactorms.com.cn,DIRECT
+  # 微软：包括 Microsoft 365 / OneDrive / Windows / Xbox；Copilot 已先归 其他AI，GitHub/npm 已归 节点选择，国内版已直连
   - DOMAIN,img-prod-cms-rt-microsoft-com.akamaized.net,微软服务
   - DOMAIN,img-s-msn-com.akamaized.net,微软服务
   - DOMAIN,mwf-service.akamaized.net,微软服务
@@ -3705,13 +4092,6 @@ rules:
   - DOMAIN,azure.microsoft.com,微软服务
   - DOMAIN,azuremarketplace.microsoft.com,微软服务
   - DOMAIN,location.microsoft.com,微软服务
-  - DOMAIN,github-api.arkoselabs.com,微软服务
-  - DOMAIN,github-cloud.s3.amazonaws.com,微软服务
-  - DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com,微软服务
-  - DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com,微软服务
-  - DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com,微软服务
-  - DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com,微软服务
-  - DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com,微软服务
   - DOMAIN,productionresultssa0.blob.core.windows.net,微软服务
   - DOMAIN,productionresultssa1.blob.core.windows.net,微软服务
   - DOMAIN,productionresultssa2.blob.core.windows.net,微软服务
@@ -3732,10 +4112,6 @@ rules:
   - DOMAIN,productionresultssa17.blob.core.windows.net,微软服务
   - DOMAIN,productionresultssa18.blob.core.windows.net,微软服务
   - DOMAIN,productionresultssa19.blob.core.windows.net,微软服务
-  - DOMAIN,copilot-proxy.githubusercontent.com,微软服务
-  - DOMAIN,copilot-workspace.githubnext.com,微软服务
-  - DOMAIN,production-copilot-host-westus.webpubsub.azure.com,微软服务
-  - DOMAIN,copilotprodattachments.blob.core.windows.net,微软服务
   - DOMAIN,az764295.vo.msecnd.net,微软服务
   - DOMAIN,bingsettingssearch.trafficmanager.net,微软服务
   - DOMAIN,default.exp-tas.com,微软服务
@@ -4015,7 +4391,6 @@ rules:
   - DOMAIN-SUFFIX,microsoft.cat,微软服务
   - DOMAIN-SUFFIX,microsoft.ca,微软服务
   - DOMAIN-SUFFIX,onedrive.com,微软服务
-  - DOMAIN-SUFFIX,sharepoint.cn,微软服务
   - DOMAIN-SUFFIX,livefilestore.com,微软服务
   - DOMAIN-SUFFIX,1drv.com,微软服务
   - DOMAIN-SUFFIX,vscodeedu.app,微软服务
@@ -4154,41 +4529,8 @@ rules:
   - DOMAIN-SUFFIX,office365tw.com,微软服务
   - DOMAIN-SUFFIX,renovacionoffice.com,微软服务
   - DOMAIN-SUFFIX,sprinklesapp.com,微软服务
-  - DOMAIN-SUFFIX,copilot-stg.com,微软服务
-  - DOMAIN-SUFFIX,copilot.com,微软服务
   - DOMAIN-SUFFIX,visualstudio.co,微软服务
   - DOMAIN-SUFFIX,visualstudio-staging.com,微软服务
-  - DOMAIN-SUFFIX,atom.io,微软服务
-  - DOMAIN-SUFFIX,dependabot.com,微软服务
-  - DOMAIN-SUFFIX,gh.io,微软服务
-  - DOMAIN-SUFFIX,ghcr.io,微软服务
-  - DOMAIN-SUFFIX,ghe.com,微软服务
-  - DOMAIN-SUFFIX,git.io,微软服务
-  - DOMAIN-SUFFIX,github.ai,微软服务
-  - DOMAIN-SUFFIX,github.blog,微软服务
-  - DOMAIN-SUFFIX,github.career,微软服务
-  - DOMAIN-SUFFIX,github.com,微软服务
-  - DOMAIN-SUFFIX,github.community,微软服务
-  - DOMAIN-SUFFIX,github.dev,微软服务
-  - DOMAIN-SUFFIX,github.io,微软服务
-  - DOMAIN-SUFFIX,githubapp.com,微软服务
-  - DOMAIN-SUFFIX,githubassets.com,微软服务
-  - DOMAIN-SUFFIX,githubhackathon.com,微软服务
-  - DOMAIN-SUFFIX,githubnext.com,微软服务
-  - DOMAIN-SUFFIX,githubpreview.dev,微软服务
-  - DOMAIN-SUFFIX,githubstatus.com,微软服务
-  - DOMAIN-SUFFIX,githubsupport.com,微软服务
-  - DOMAIN-SUFFIX,githubuniverse.com,微软服务
-  - DOMAIN-SUFFIX,githubusercontent.com,微软服务
-  - DOMAIN-SUFFIX,myoctocat.com,微软服务
-  - DOMAIN-SUFFIX,octocaptcha.com,微软服务
-  - DOMAIN-SUFFIX,opensource.guide,微软服务
-  - DOMAIN-SUFFIX,repo.new,微软服务
-  - DOMAIN-SUFFIX,thegithubshop.com,微软服务
-  - DOMAIN-SUFFIX,githubcopilot.com,微软服务
-  - DOMAIN-SUFFIX,npm.community,微软服务
-  - DOMAIN-SUFFIX,npmjs.com,微软服务
-  - DOMAIN-SUFFIX,npmjs.org,微软服务
   - DOMAIN-SUFFIX,adaptivecards.io,微软服务
   - DOMAIN-SUFFIX,api-extractor.com,微软服务
   - DOMAIN-SUFFIX,apisof.net,微软服务
@@ -4239,39 +4581,6 @@ rules:
   - DOMAIN-SUFFIX,applicationinsights.net,微软服务
   - DOMAIN-SUFFIX,aria.ms,微软服务
   - DOMAIN-SUFFIX,data.microsoft.com,微软服务
-  - DOMAIN-SUFFIX,dynamics.cn,微软服务
-  - DOMAIN-SUFFIX,engkoo.com,微软服务
-  - DOMAIN-SUFFIX,lync.cn,微软服务
-  - DOMAIN-SUFFIX,microsoft-smb.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-i.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-m-i.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-m.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-p-i.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-p-i.net.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-p.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline-p.net.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftonline.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftstore.com.cn,微软服务
-  - DOMAIN-SUFFIX,microsofttranslator-int.cn,微软服务
-  - DOMAIN-SUFFIX,msauth.cn,微软服务
-  - DOMAIN-SUFFIX,msauthimages.cn,微软服务
-  - DOMAIN-SUFFIX,msftauth.cn,微软服务
-  - DOMAIN-SUFFIX,msftauthimages.cn,微软服务
-  - DOMAIN-SUFFIX,mspil.cn,微软服务
-  - DOMAIN-SUFFIX,msra.cn,微软服务
-  - DOMAIN-SUFFIX,o365cn.com,微软服务
-  - DOMAIN-SUFFIX,o365files.cn,微软服务
-  - DOMAIN-SUFFIX,office365-net.cn,微软服务
-  - DOMAIN-SUFFIX,office365.cn,微软服务
-  - DOMAIN-SUFFIX,officeplus.cn,微软服务
-  - DOMAIN-SUFFIX,officewebapps.cn,微软服务
-  - DOMAIN-SUFFIX,onmschina.cn,微软服务
-  - DOMAIN-SUFFIX,outlook.cn,微软服务
-  - DOMAIN-SUFFIX,pbiwebcontent.cn,微软服务
-  - DOMAIN-SUFFIX,powerapps.cn,微软服务
-  - DOMAIN-SUFFIX,powerappsportals.cn,微软服务
-  - DOMAIN-SUFFIX,powerautomate.cn,微软服务
-  - DOMAIN-SUFFIX,powerbi.cn,微软服务
   - DOMAIN-SUFFIX,telemetry.microsoft.com,微软服务
   - DOMAIN-SUFFIX,clarity.ms,微软服务
   - DOMAIN-SUFFIX,microsoftads.com,微软服务
@@ -4286,7 +4595,6 @@ rules:
   - DOMAIN,azurestackhubuat.download.prss.microsoft.com,微软服务
   - DOMAIN,b.c2r.ts.cdn.office.net,微软服务
   - DOMAIN,cbdstest.download.prss.microsoft.com,微软服务
-  - DOMAIN,cn.windowssearch.com,微软服务
   - DOMAIN,collaborate.download.prss.microsoft.com,微软服务
   - DOMAIN,collaborateppe.download.prss.microsoft.com,微软服务
   - DOMAIN,ctldl.windowsupdate.com,微软服务
@@ -4327,119 +4635,14 @@ rules:
   - DOMAIN,vscode.download.prss.microsoft.com,微软服务
   - DOMAIN,vz.download.prss.microsoft.com,微软服务
   - DOMAIN,windbg.download.prss.microsoft.com,微软服务
-  - DOMAIN-SUFFIX,microsoftnews.cn,微软服务
-  - DOMAIN-SUFFIX,msn.cn,微软服务
-  - DOMAIN-SUFFIX,browser.events.data.msn.cn,微软服务
   - DOMAIN-SUFFIX,browser.events.data.msn.com,微软服务
-  - DOMAIN-SUFFIX,xboxlive.cn,微软服务
-  - DOMAIN-SUFFIX,21vbc.com,微软服务
-  - DOMAIN-SUFFIX,21vbluecloud.com,微软服务
-  - DOMAIN-SUFFIX,21vbluecloud.net,微软服务
-  - DOMAIN-SUFFIX,aadrm.cn,微软服务
-  - DOMAIN-SUFFIX,aggresmart.com,微软服务
-  - DOMAIN-SUFFIX,apihub-internal.cn,微软服务
-  - DOMAIN-SUFFIX,appserviceenvironment.cn,微软服务
-  - DOMAIN-SUFFIX,azcrmc-test.cn,微软服务
-  - DOMAIN-SUFFIX,azcrmc.cn,微软服务
-  - DOMAIN-SUFFIX,azk8s.cn,微软服务
-  - DOMAIN-SUFFIX,aznbcontent.cn,微软服务
-  - DOMAIN-SUFFIX,aztask.cn,微软服务
-  - DOMAIN-SUFFIX,azure-api.cn,微软服务
-  - DOMAIN-SUFFIX,azure-apihub.cn,微软服务
-  - DOMAIN-SUFFIX,azure-automation.cn,微软服务
-  - DOMAIN-SUFFIX,azure-connectedvehicles-stage.cn,微软服务
-  - DOMAIN-SUFFIX,azure-connectedvehicles.cn,微软服务
-  - DOMAIN-SUFFIX,azure-devices-provisioning.cn,微软服务
-  - DOMAIN-SUFFIX,azure-devices.cn,微软服务
-  - DOMAIN-SUFFIX,azure-mobile.cn,微软服务
-  - DOMAIN-SUFFIX,azure.cn,微软服务
-  - DOMAIN-SUFFIX,azurecr-test.cn,微软服务
-  - DOMAIN-SUFFIX,azurecr.cn,微软服务
-  - DOMAIN-SUFFIX,azurehdinsight.cn,微软服务
-  - DOMAIN-SUFFIX,azureiotsuite.cn,微软服务
-  - DOMAIN-SUFFIX,azuremresolver.cn,微软服务
-  - DOMAIN-SUFFIX,azureprivatedns.cn,微软服务
-  - DOMAIN-SUFFIX,azurerms.cn,微软服务
-  - DOMAIN-SUFFIX,azuresandbox.cn,微软服务
-  - DOMAIN-SUFFIX,b2clogin.cn,微软服务
-  - DOMAIN-SUFFIX,b3itech.cn,微软服务
-  - DOMAIN-SUFFIX,blueaggrestore.com,微软服务
-  - DOMAIN-SUFFIX,bluecloudprod.com,微软服务
-  - DOMAIN-SUFFIX,cegid-cloud.cn,微软服务
-  - DOMAIN-SUFFIX,chinacloud-mobile.cn,微软服务
-  - DOMAIN-SUFFIX,chinacloudapi.cn,微软服务
-  - DOMAIN-SUFFIX,chinacloudapp.cn,微软服务
-  - DOMAIN-SUFFIX,chinacloudsites.cn,微软服务
-  - DOMAIN-SUFFIX,hdinsightservices.cn,微软服务
   - DOMAIN-SUFFIX,in.applicationinsights.azure.com,微软服务
-  - DOMAIN-SUFFIX,management-azure-devices-provisioning.cn,微软服务
-  - DOMAIN-SUFFIX,management-azure-devices.cn,微软服务
-  - DOMAIN-SUFFIX,mcchcdn.com,微软服务
-  - DOMAIN-SUFFIX,mgmt-azure-api.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftazurestatus.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftmetrics.cn,微软服务
-  - DOMAIN-SUFFIX,mncmsidlab1.cn,微软服务
-  - DOMAIN-SUFFIX,msappproxy.cn,微软服务
-  - DOMAIN-SUFFIX,mschcdn.com,微软服务
-  - DOMAIN-SUFFIX,msftcloudes.cn,微软服务
-  - DOMAIN-SUFFIX,msidentity.cn,微软服务
-  - DOMAIN-SUFFIX,msidlabpbmc.cn,微软服务
-  - DOMAIN-SUFFIX,sovcloud-mx.cn,微软服务
-  - DOMAIN-SUFFIX,sovcloud-static.cn,微软服务
-  - DOMAIN-SUFFIX,sovcloud-usercontent.cn,微软服务
-  - DOMAIN-SUFFIX,sovcloud.cn,微软服务
-  - DOMAIN-SUFFIX,trafficmanager.cn,微软服务
-  - DOMAIN-SUFFIX,trustcenter.cn,微软服务
-  - DOMAIN-SUFFIX,windowsazure.cn,微软服务
-  - DOMAIN-SUFFIX,windowsazurestatus.cn,微软服务
-  - DOMAIN-SUFFIX,azchcdna.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnb.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnc.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnd.com,微软服务
-  - DOMAIN-SUFFIX,azchcdne.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnf.com,微软服务
-  - DOMAIN-SUFFIX,azchcdng.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnh.com,微软服务
-  - DOMAIN-SUFFIX,azchcdni.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnj.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnk.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnl.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnm.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnn.com,微软服务
-  - DOMAIN-SUFFIX,azchcdno.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnp.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnq.com,微软服务
-  - DOMAIN-SUFFIX,azchcdnr.com,微软服务
-  - DOMAIN-SUFFIX,azchcdns.com,微软服务
   - DOMAIN,dc.applicationinsights.azure.com,微软服务
   - DOMAIN,live.applicationinsights.azure.com,微软服务
-  - DOMAIN-SUFFIX,azure-dns.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-1.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-2.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-3.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-4.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-5.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-6.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-7.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-8.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-9.cn,微软服务
-  - DOMAIN-SUFFIX,azure-dns-10.cn,微软服务
-  - DOMAIN-SUFFIX,bing.com.cn,微软服务
   - DOMAIN-SUFFIX,bingads.com,微软服务
-  - DOMAIN-SUFFIX,cn.bing.com,微软服务
-  - DOMAIN-SUFFIX,cn.bing.net,微软服务
-  - DOMAIN-SUFFIX,cn.mm.bing.net,微软服务
   - DOMAIN-SUFFIX,ditu.live.com,微软服务
   - DOMAIN-SUFFIX,r.bing.com,微软服务
   - DOMAIN-SUFFIX,th.bing.com,微软服务
-  - DOMAIN,bj1.api.bing.com,微软服务
-  - DOMAIN-SUFFIX,cafe.github.com,微软服务
-  - DOMAIN-SUFFIX,collector.github.com,微软服务
-  - DOMAIN,copilot-telemetry-service.githubusercontent.com,微软服务
-  - DOMAIN,copilot-telemetry.githubusercontent.com,微软服务
-  - DOMAIN-SUFFIX,microsoftreactor.cn,微软服务
-  - DOMAIN-SUFFIX,microsoftreactor.com.cn,微软服务
-  - DOMAIN-SUFFIX,reactorms.com.cn,微软服务
   - DOMAIN,dc.services.visualstudio.com,微软服务
   - DOMAIN,download.visualstudio.microsoft.com,微软服务
   - DOMAIN,rt.services.visualstudio.com,微软服务
@@ -4489,22 +4692,23 @@ rules:
   - DOMAIN-SUFFIX,steam.cdn.slingshot.co.nz,Steam
   - DOMAIN-SUFFIX,steamserver.net,Steam
   - DOMAIN-SUFFIX,steamusercontent.com,Steam
-  - DOMAIN-SUFFIX,csgo.com.cn,Steam
-  - DOMAIN-SUFFIX,csgo.wmsj.cn,Steam
-  - DOMAIN-SUFFIX,dota2.com.cn,Steam
-  - DOMAIN-SUFFIX,dota2.wmsj.cn,Steam
-  - DOMAIN-SUFFIX,wmsjsteam.com,Steam
-  - DOMAIN-SUFFIX,client-update.queniuqe.com,Steam
-  - DOMAIN-SUFFIX,dl.steam.clngaa.com,Steam
-  - DOMAIN-SUFFIX,st.dl.bscstorage.net,Steam
-  - DOMAIN-SUFFIX,st.dl.eccdnx.com,Steam
-  - DOMAIN-SUFFIX,st.dl.pinyuncloud.com,Steam
-  - DOMAIN-SUFFIX,steampowered.com.8686c.com,Steam
-  - DOMAIN-SUFFIX,steamstatic.com.8686c.com,Steam
-  - DOMAIN,alibaba.cdn.steampipe.steamcontent.com,Steam
-  - DOMAIN,lv.queniujq.cn,Steam
-  - DOMAIN,xz.pphimalayanrt.com,Steam
-  - DOMAIN-SUFFIX,steamchina.com,Steam
+  # Steam 国服与国内下载 CDN 直连（避免游戏大流量走代理）
+  - DOMAIN-SUFFIX,csgo.com.cn,DIRECT
+  - DOMAIN-SUFFIX,csgo.wmsj.cn,DIRECT
+  - DOMAIN-SUFFIX,dota2.com.cn,DIRECT
+  - DOMAIN-SUFFIX,dota2.wmsj.cn,DIRECT
+  - DOMAIN-SUFFIX,wmsjsteam.com,DIRECT
+  - DOMAIN-SUFFIX,client-update.queniuqe.com,DIRECT
+  - DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT
+  - DOMAIN-SUFFIX,st.dl.bscstorage.net,DIRECT
+  - DOMAIN-SUFFIX,st.dl.eccdnx.com,DIRECT
+  - DOMAIN-SUFFIX,st.dl.pinyuncloud.com,DIRECT
+  - DOMAIN-SUFFIX,steampowered.com.8686c.com,DIRECT
+  - DOMAIN-SUFFIX,steamstatic.com.8686c.com,DIRECT
+  - DOMAIN,alibaba.cdn.steampipe.steamcontent.com,DIRECT
+  - DOMAIN,lv.queniujq.cn,DIRECT
+  - DOMAIN,xz.pphimalayanrt.com,DIRECT
+  - DOMAIN-SUFFIX,steamchina.com,DIRECT
   - DOMAIN-SUFFIX,gstore.val.manlaxy.com,Steam
   - RULE-SET,cn-domain,DIRECT
   - DOMAIN-SUFFIX,cn,DIRECT
